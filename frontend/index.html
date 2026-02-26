@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>AI Emotion Analyzer</title>
+  <title>AI Voice Emotion Analyzer</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -10,59 +10,52 @@
 <div class="max-w-5xl mx-auto space-y-10">
 
   <h1 class="text-3xl font-bold text-center text-blue-400">
-    AI Voice & Emotion Analyzer
+    AI Voice and Emotion Analyzer
   </h1>
 
-  <!-- ================= VOICE SECTION ================= -->
+  <!-- Voice Section -->
   <div class="bg-gray-900 p-6 rounded-2xl shadow-xl space-y-6">
 
     <h2 class="text-xl font-semibold text-blue-300">
       Voice Recording
     </h2>
 
-    <div class="flex gap-4">
-      <button id="startBtn"
-        class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-xl font-semibold">
-        Start Recording
-      </button>
-
-      <button id="stopBtn"
-        class="bg-red-600 hover:bg-red-700 px-6 py-2 rounded-xl font-semibold">
-        Stop Recording
-      </button>
-    </div>
+    <button id="recordBtn"
+      class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-xl font-semibold transition">
+      Start Recording
+    </button>
 
     <p id="voiceStatus" class="text-gray-400"></p>
 
-    <!-- Transcript History -->
     <div class="bg-gray-800 p-4 rounded-xl">
       <h3 class="font-semibold text-blue-300 mb-2">
         Transcription History
       </h3>
-      <div id="transcriptBox" class="space-y-2 max-h-48 overflow-y-auto text-sm text-gray-200"></div>
+      <div id="transcriptBox"
+        class="space-y-2 max-h-48 overflow-y-auto text-sm text-gray-200">
+      </div>
     </div>
 
   </div>
 
-  <!-- ================= MANUAL TEXT SECTION ================= -->
+  <!-- Manual Text Section -->
   <div class="bg-gray-900 p-6 rounded-2xl shadow-xl space-y-6">
 
     <h2 class="text-xl font-semibold text-blue-300">
-      Type How You Feel
+      Type Your Feeling
     </h2>
 
     <textarea id="manualText"
       class="w-full p-4 rounded-xl bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
       rows="4"
-      placeholder="Type how you're feeling...">
+      placeholder="Describe how you feel...">
     </textarea>
 
     <button id="predictTextBtn"
-      class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-xl font-semibold">
+      class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-xl font-semibold transition">
       Predict Emotion
     </button>
 
-    <!-- Text Prediction Result -->
     <div id="textResult"
       class="bg-gray-800 p-4 rounded-xl hidden">
       <p><span class="font-semibold text-blue-300">Emotion:</span> <span id="textEmotion"></span></p>
