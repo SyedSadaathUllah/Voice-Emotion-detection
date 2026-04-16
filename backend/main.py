@@ -40,7 +40,7 @@ async def predict_emotion(file: UploadFile = File(...)):
         with open(temp_filename, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 
-        transcription = speech_to_text(temp_filename)
+        transcription = speech_to_text(temp_filename, return_timestamps=True)
         text = transcription["text"]
 
         result = mood_detection(text)
